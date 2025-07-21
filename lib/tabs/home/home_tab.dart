@@ -1,4 +1,4 @@
-import 'package:event/home/home_header.dart';
+import 'package:event/tabs/home/home_header.dart';
 import 'package:flutter/material.dart';
 
 class HomeTab extends StatelessWidget {

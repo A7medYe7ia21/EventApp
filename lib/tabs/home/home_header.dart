@@ -1,5 +1,5 @@
 import 'package:event/app_theme.dart';
-import 'package:event/home/tab_item.dart';
+import 'package:event/tabs/home/tab_item.dart';
 import 'package:event/models/category_model.dart';
 import 'package:flutter/material.dart';
 
