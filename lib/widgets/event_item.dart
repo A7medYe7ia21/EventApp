@@ -1,0 +1,88 @@
+import 'package:event/app_theme.dart';
+import 'package:flutter/material.dart';
+
+class EventItem extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    Size screenSize = MediaQuery.sizeOf(context);
+    TextTheme textTheme = Theme.of(context).textTheme;
+    return Stack(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Image.asset(
+            "assets/metting.png",
+            height: screenSize.height * .23,
+            width: double.infinity,
+            fit: BoxFit.fill,
+          ),
+        ),
+        Container(
+          padding: EdgeInsets.all(8),
+          margin: EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: AppTheme.white,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            children: [
+              Text(
+                "21",
+                style: textTheme.titleLarge!.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.primary,
+                ),
+              ),
+              Text(
+                "Nov",
+                style: textTheme.titleSmall!.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          bottom: 8,
+          width: screenSize.width - 32,
+
+          child: Container(
+            padding: EdgeInsets.all(8),
+            margin: EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: AppTheme.white,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    "Meeting for Updating The Development Method",
+                    style: textTheme.titleSmall!.copyWith(
+                      color: AppTheme.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    //اخر التيكست سطرين وبعد كدا هيظهر ثلاث نقط
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                SizedBox(width: 8),
+                InkWell(
+                  onTap: () {},
+                  child: Icon(
+                    Icons.favorite_rounded,
+                    size: 24,
+                    color: AppTheme.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

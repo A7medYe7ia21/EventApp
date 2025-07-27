@@ -1,7 +1,7 @@
 import 'package:event/app_theme.dart';
 import 'package:event/nav_bar_icon.dart';
-import 'package:event/home/home_tab.dart';
-import 'package:event/tabs/love_tab.dart';
+import 'package:event/tabs/home/home_tab.dart';
+import 'package:event/tabs/love/love_tab.dart';
 import 'package:event/tabs/map_tab.dart';
 import 'package:event/tabs/profile_tab.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      body: tabs[currentIndex],
       bottomNavigationBar: BottomAppBar(
         padding: EdgeInsets.zero,
         color: AppTheme.primary,
