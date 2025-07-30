@@ -6,16 +6,19 @@ class DefaultTextFromFiled extends StatelessWidget {
   TextEditingController? controller;
   void Function(String)? onChange;
   String? preFixIconImageName;
+  String? Function(String?)? validator;
+
   DefaultTextFromFiled({
     required this.hintText,
     this.controller,
     this.onChange,
     this.preFixIconImageName,
+    this.validator,
   });
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
       controller: controller,
       onChanged: onChange,
       decoration: InputDecoration(
@@ -29,6 +32,7 @@ class DefaultTextFromFiled extends StatelessWidget {
                 fit: BoxFit.scaleDown,
               ),
       ),
+      validator: validator,
     );
   }
 }

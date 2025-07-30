@@ -1,6 +1,7 @@
 import 'package:event/app_theme.dart';
 import 'package:event/auth/login_screen.dart';
 import 'package:event/auth/register_screen.dart';
+import 'package:event/create_event_screen.dart';
 import 'package:event/home_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -18,6 +19,7 @@ class EventApp extends StatelessWidget {
         HomeScreen.routeName: (_) => HomeScreen(),
         LoginScreen.routeName: (_) => LoginScreen(),
         RegisterScreen.routeName: (_) => RegisterScreen(),
+        CreateEventScreen.routeName: (_) => CreateEventScreen(),
       },
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
