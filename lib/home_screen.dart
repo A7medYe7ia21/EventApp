@@ -3,7 +3,7 @@ import 'package:event/nav_bar_icon.dart';
 import 'package:event/tabs/home/home_tab.dart';
 import 'package:event/tabs/love/love_tab.dart';
 import 'package:event/tabs/map_tab.dart';
-import 'package:event/tabs/profile_tab.dart';
+import 'package:event/tabs/profile/profile_tab.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
