@@ -12,7 +12,7 @@ class EventItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           child: Image.asset(
             "assets/metting.png",
-            height: screenSize.height * .23,
+            height: screenSize.height * 0.23,
             width: double.infinity,
             fit: BoxFit.fill,
           ),
