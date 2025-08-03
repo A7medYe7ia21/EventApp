@@ -1,10 +1,13 @@
 import 'package:event/app_theme.dart';
+import 'package:event/firebase_service.dart';
 import 'package:event/models/category_model.dart';
+import 'package:event/models/event_model.dart';
 import 'package:event/tabs/home/tab_item.dart';
 import 'package:event/widgets/default_elevated_buttom.dart';
 import 'package:event/widgets/default_text_from_filed.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 
 class CreateEventScreen extends StatefulWidget {
   static String routeName = '/create-event';
@@ -15,10 +18,14 @@ class CreateEventScreen extends StatefulWidget {
 
 class _CreateEventScreenState extends State<CreateEventScreen> {
   int currentIndex = 0;
+  CategoryModel selectedCategory = CategoryModel.category.first;
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  DateTime? selectedDate;
+  TimeOfDay? selectedTime;
+  DateFormat dateFormat = DateFormat('d/M/yyyy');
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -31,7 +38,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
             child: ClipRRect(
               borderRadius: BorderRadiusGeometry.circular(16),
               child: Image.asset(
-                "assets/sport.png",
+                "assets/${selectedCategory.imageName}.png",
                 height: MediaQuery.sizeOf(context).height * 0.23,
                 width: double.infinity,
                 fit: BoxFit.fill,
@@ -66,6 +73,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
               onTap: (index) {
                 if (currentIndex == index) return;
                 currentIndex = index;
+                selectedCategory = CategoryModel.category[currentIndex];
                 setState(() {});
               },
             ),
@@ -119,9 +127,15 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                             lastDate: DateTime.now().add(Duration(days: 365)),
                             initialEntryMode: DatePickerEntryMode.calendarOnly,
                           );
+                          if (date != null) {
+                            selectedDate = date;
+                            setState(() {});
+                          }
                         },
                         child: Text(
-                          "Select Date",
+                          selectedDate == null
+                              ? "Select Date"
+                              : dateFormat.format(selectedDate!),
                           style: textTheme.titleMedium!.copyWith(
                             color: AppTheme.primary,
                           ),
@@ -142,9 +156,15 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                             context: context,
                             initialTime: TimeOfDay.now(),
                           );
+                          if (time != null) {
+                            selectedTime = time;
+                            setState(() {});
+                          }
                         },
                         child: Text(
-                          "Choose Time",
+                          selectedTime == null
+                              ? "Select Time"
+                              : selectedTime!.format(context),
                           style: textTheme.titleMedium!.copyWith(
                             color: AppTheme.primary,
                           ),
@@ -167,6 +187,26 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
   }
 
   void createEvent() {
-    if (formKey.currentState!.validate()) {}
+    if (formKey.currentState!.validate() &&
+        selectedDate != null &&
+        selectedTime != null) {
+      DateTime dateTime = DateTime(
+        selectedDate!.year,
+        selectedDate!.month,
+        selectedDate!.day,
+        selectedTime!.hour,
+        selectedTime!.minute,
+      );
+      EventModel event = EventModel(
+        category: selectedCategory,
+        title: titleController.text,
+        description: descriptionController.text,
+        dateTime: dateTime,
+      );
+      FirebaseService.createEvent(event).then((_) {
+        //purpose of then to close the screen after create event
+        Navigator.of(context).pop();
+      });
+    }
   }
 }
