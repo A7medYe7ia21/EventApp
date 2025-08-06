@@ -21,11 +21,11 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
   CategoryModel selectedCategory = CategoryModel.category.first;
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
-
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
-  DateFormat dateFormat = DateFormat('d/M/yyyy');
+  DateFormat dateFormat = DateFormat('d/M/yyyy'); //package intl
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -204,7 +204,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         dateTime: dateTime,
       );
       FirebaseService.createEvent(event).then((_) {
-        //purpose of then to close the screen after create event
+        //purpose of 'then' to close the screen after create event
         Navigator.of(context).pop();
       });
     }

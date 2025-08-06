@@ -1,7 +1,11 @@
 import 'package:event/app_theme.dart';
+import 'package:event/models/event_model.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class EventItem extends StatelessWidget {
+  EventModel event;
+  EventItem(this.event);
   @override
   Widget build(BuildContext context) {
     Size screenSize = MediaQuery.sizeOf(context);
@@ -11,7 +15,7 @@ class EventItem extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Image.asset(
-            "assets/metting.png",
+            "assets/${event.category.imageName}.png",
             height: screenSize.height * 0.23,
             width: double.infinity,
             fit: BoxFit.fill,
@@ -27,14 +31,14 @@ class EventItem extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                "21",
+                "${event.dateTime.day}",
                 style: textTheme.titleLarge!.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppTheme.primary,
                 ),
               ),
               Text(
-                "Nov",
+                DateFormat("MMM").format(event.dateTime),
                 style: textTheme.titleSmall!.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppTheme.primary,
@@ -46,7 +50,6 @@ class EventItem extends StatelessWidget {
         Positioned(
           bottom: 8,
           width: screenSize.width - 32,
-
           child: Container(
             padding: EdgeInsets.all(8),
             margin: EdgeInsets.symmetric(horizontal: 8),
@@ -59,12 +62,11 @@ class EventItem extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    "Meeting for Updating The Development Method",
+                    event.title,
                     style: textTheme.titleSmall!.copyWith(
                       color: AppTheme.black,
                       fontWeight: FontWeight.bold,
                     ),
-                    //اخر التيكست سطرين وبعد كدا هيظهر ثلاث نقط
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),

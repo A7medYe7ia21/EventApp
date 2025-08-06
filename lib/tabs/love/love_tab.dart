@@ -16,6 +16,7 @@ class LoveTab extends StatelessWidget {
               onChange: (query) {},
             ),
             SizedBox(height: 16),
+            /*
             Expanded(
               child: ListView.separated(
                 itemBuilder: (_, index) => EventItem(),
@@ -23,6 +24,7 @@ class LoveTab extends StatelessWidget {
                 itemCount: 10,
               ),
             ),
+            */
           ],
         ),
       ),

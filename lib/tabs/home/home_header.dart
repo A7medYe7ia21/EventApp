@@ -4,6 +4,8 @@ import 'package:event/models/category_model.dart';
 import 'package:flutter/material.dart';
 
 class HomeHeader extends StatefulWidget {
+  void Function(CategoryModel?) filterEvents; //call back fn
+  HomeHeader({required this.filterEvents});
   @override
   State<HomeHeader> createState() => _HomeHeaderState();
 }
@@ -43,6 +45,12 @@ class _HomeHeaderState extends State<HomeHeader> {
                 onTap: (index) {
                   if (curreentIndex == index) return;
                   curreentIndex = index;
+                  CategoryModel? selectedCategory =
+                      curreentIndex ==
+                          0 ////حنه allllll
+                      ? null
+                      : CategoryModel.category[curreentIndex - 1];
+                  widget.filterEvents(selectedCategory);
                   setState(() {});
                 },
 
