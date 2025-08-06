@@ -8,6 +8,7 @@ class AppTheme {
   static const Color white = Color(0xFFF2FEFF);
   static const Color gray = Color(0xFF7B7B7B);
   static const Color red = Color(0xFFFF5659);
+  static const Color green = Colors.green;
 
   static ThemeData lightTheme = ThemeData(
     scaffoldBackgroundColor: backgroundLight,
