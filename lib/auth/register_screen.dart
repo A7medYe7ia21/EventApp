@@ -1,4 +1,6 @@
 import 'package:event/auth/login_screen.dart';
+import 'package:event/firebase_service.dart';
+import 'package:event/home_screen.dart';
 import 'package:event/nav_bar_icon.dart';
 import 'package:event/widgets/default_elevated_buttom.dart';
 import 'package:event/widgets/default_text_from_filed.dart';
@@ -44,7 +46,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             DefaultTextFromFiled(
               hintText: "Password",
               preFixIconImageName: "password",
-              controller: emailController,
+              controller: passwordController,
             ),
             SizedBox(height: 24),
             DefaultElevatedButtom(label: "Create Account", onPressed: register),
@@ -70,5 +72,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void register() {}
+  void register() {
+    FirebaseService.register(
+      name: nameController.text,
+      email: emailController.text,
+      password: passwordController.text,
+    ).then((user) {
+      Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+    });
+  }
 }

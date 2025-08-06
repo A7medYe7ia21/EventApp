@@ -1,4 +1,6 @@
 import 'package:event/auth/register_screen.dart';
+import 'package:event/firebase_service.dart';
+import 'package:event/home_screen.dart';
 import 'package:event/widgets/default_elevated_buttom.dart';
 import 'package:event/widgets/default_text_from_filed.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
             DefaultTextFromFiled(
               hintText: "Password",
               preFixIconImageName: "password",
-              controller: emailController,
+              controller: passwordController,
             ),
             SizedBox(height: 24),
             DefaultElevatedButtom(label: "Login", onPressed: login),
@@ -63,5 +65,14 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void login() {}
+  void login() {
+    FirebaseService.login(
+      email: emailController.text,
+      password: passwordController.text,
+    ).then(
+      (user) => {
+        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName),
+      },
+    );
+  }
 }
