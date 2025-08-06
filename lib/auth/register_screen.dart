@@ -17,68 +17,98 @@ class _RegisterScreenState extends State<RegisterScreen> {
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset:
+          false, //دا لما الكيبورد بيظهر بيضغط محتوي اللسكرين انا عملتوا فولس عشان مش يضغطها
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(
-              "assets/splash.png",
-              height: MediaQuery.sizeOf(context).height * .2,
-              fit: BoxFit.fill,
-            ),
-            SizedBox(height: 24),
-            DefaultTextFromFiled(
-              hintText: "Name",
-              preFixIconImageName: "name",
-              controller: nameController,
-            ),
-            SizedBox(height: 16),
-            DefaultTextFromFiled(
-              hintText: "Email",
-              preFixIconImageName: "email",
-              controller: emailController,
-            ),
-            SizedBox(height: 16),
-            DefaultTextFromFiled(
-              hintText: "Password",
-              preFixIconImageName: "password",
-              controller: passwordController,
-            ),
-            SizedBox(height: 24),
-            DefaultElevatedButtom(label: "Create Account", onPressed: register),
-            SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Already Have Account ?",
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(
-                    context,
-                  ).pushReplacementNamed(LoginScreen.routeName),
-                  child: Text("Login"),
-                ),
-              ],
-            ),
-          ],
+        child: Form(
+          key: formKey,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset(
+                "assets/splash.png",
+                height: MediaQuery.sizeOf(context).height * .2,
+                fit: BoxFit.fill,
+              ),
+              SizedBox(height: 24),
+              DefaultTextFromFiled(
+                hintText: "Name",
+                preFixIconImageName: "name",
+                controller: nameController,
+                validator: (value) {
+                  if (value == null || value.length < 4) {
+                    return "Invalid name";
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 16),
+              DefaultTextFromFiled(
+                hintText: "Email",
+                preFixIconImageName: "email",
+                controller: emailController,
+                validator: (value) {
+                  if (value == null || value.length < 5) {
+                    return "Invalid email";
+                  }
+                  return null;
+                },
+              ),
+              SizedBox(height: 16),
+              DefaultTextFromFiled(
+                hintText: "Password",
+                preFixIconImageName: "password",
+                controller: passwordController,
+                validator: (value) {
+                  if (value == null || value.length < 8) {
+                    return "Password must be at least 8 characters";
+                  }
+                  return null;
+                },
+                isPassword: true,
+              ),
+              SizedBox(height: 24),
+              DefaultElevatedButtom(
+                label: "Create Account",
+                onPressed: register,
+              ),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Already Have Account ?",
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).pushReplacementNamed(LoginScreen.routeName),
+                    child: Text("Login"),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   void register() {
-    FirebaseService.register(
-      name: nameController.text,
-      email: emailController.text,
-      password: passwordController.text,
-    ).then((user) {
-      Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
-    });
+    if (formKey.currentState!.validate()) {
+      FirebaseService.register(
+        name: nameController.text,
+        email: emailController.text,
+        password: passwordController.text,
+      ).then((user) {
+        Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+      });
+    }
   }
 }
