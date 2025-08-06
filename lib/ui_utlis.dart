@@ -10,12 +10,12 @@ class UiUtlis {
     backgroundColor: AppTheme.green,
     textColor: AppTheme.white,
   );
-  static void showErrorMessage(String? message) => Fluttertoast.showToast(
+  static void showErrorMessage([String? message]) => Fluttertoast.showToast(
     msg: message ?? "Something went wrong",
     toastLength: Toast.LENGTH_LONG,
     gravity: ToastGravity.BOTTOM,
     timeInSecForIosWeb: 4,
-    backgroundColor: AppTheme.red,
+    backgroundColor: AppTheme.gray,
     textColor: AppTheme.white,
   );
 }
