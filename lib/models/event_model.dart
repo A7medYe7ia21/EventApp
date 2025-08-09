@@ -3,12 +3,14 @@ import 'package:event/models/category_model.dart';
 
 class EventModel {
   String id;
+  String userid;
   CategoryModel category;
   String title;
   String description;
   DateTime dateTime;
   EventModel({
     this.id = '',
+    required this.userid,
     required this.category,
     required this.title,
     required this.description,
@@ -17,6 +19,7 @@ class EventModel {
   EventModel.fromJson(Map<String, dynamic> json)
     : this(
         id: json['id'],
+        userid: json['userId'],
         category: CategoryModel.category.firstWhere(
           (category) => category.id == json['categoryId'],
         ),
@@ -26,6 +29,7 @@ class EventModel {
       );
   Map<String, dynamic> toJson() => {
     'id': id,
+    'userId': userid,
     'categoryId': category.id,
     'title': title,
     'description': description,

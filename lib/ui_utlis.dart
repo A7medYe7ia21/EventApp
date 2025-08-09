@@ -15,7 +15,7 @@ class UiUtlis {
     toastLength: Toast.LENGTH_LONG,
     gravity: ToastGravity.BOTTOM,
     timeInSecForIosWeb: 4,
-    backgroundColor: AppTheme.gray,
+    backgroundColor: AppTheme.green,
     textColor: AppTheme.white,
   );
 }

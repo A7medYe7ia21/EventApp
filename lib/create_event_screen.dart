@@ -204,6 +204,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         selectedTime!.minute,
       );
       EventModel event = EventModel(
+        userid: FirebaseAuth.instance.currentUser!.uid,
         category: selectedCategory,
         title: titleController.text,
         description: descriptionController.text,

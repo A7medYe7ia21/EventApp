@@ -42,20 +42,19 @@ class FirebaseService {
     required String email,
     required String password,
   }) async {
-    {
-      UserCredential credential = await FirebaseAuth.instance
-          .createUserWithEmailAndPassword(email: email, password: password);
+    UserCredential credential = await FirebaseAuth.instance
+        .createUserWithEmailAndPassword(email: email, password: password);
 
-      UserModel user = UserModel(
-        name: name,
-        email: email,
-        id: credential.user!.uid,
-      );
+    UserModel user = UserModel(
+      name: name,
+      email: email,
+      id: credential.user!.uid,
+      favouriteEventsIds: [],
+    );
 
-      CollectionReference<UserModel> usersCollection = getUserscollection();
-      await usersCollection.doc(user.id).set(user);
-      return user;
-    }
+    CollectionReference<UserModel> usersCollection = getUserscollection();
+    await usersCollection.doc(user.id).set(user);
+    return user;
   }
 
   static Future<UserModel> login({
@@ -73,4 +72,24 @@ class FirebaseService {
   }
 
   static Future<void> logout() => FirebaseAuth.instance.signOut();
+
+  static Future<void> addEventsToFavorites(String eventId) async {
+    CollectionReference<UserModel> usersCollection = getUserscollection();
+    DocumentReference<UserModel> userDoc = usersCollection.doc(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+    userDoc.update({
+      'favouriteEventsIds': FieldValue.arrayUnion([eventId]),
+    });
+  }
+
+  static Future<void> removeEventsToFavorites(String eventId) async {
+    CollectionReference<UserModel> usersCollection = getUserscollection();
+    DocumentReference<UserModel> userDoc = usersCollection.doc(
+      FirebaseAuth.instance.currentUser!.uid,
+    );
+    userDoc.update({
+      'favouriteEventsIds': FieldValue.arrayRemove([eventId]),
+    });
+  }
 }
