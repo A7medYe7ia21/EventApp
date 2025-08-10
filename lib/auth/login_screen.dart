@@ -1,11 +1,13 @@
 import 'package:event/auth/register_screen.dart';
 import 'package:event/firebase_service.dart';
 import 'package:event/home_screen.dart';
+import 'package:event/providers/user_provider.dart';
 import 'package:event/ui_utlis.dart';
 import 'package:event/widgets/default_elevated_buttom.dart';
 import 'package:event/widgets/default_text_from_filed.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   static const String routeName = "/login";
@@ -92,11 +94,13 @@ class _LoginScreenState extends State<LoginScreen> {
             email: emailController.text,
             password: passwordController.text,
           )
-          .then(
-            (user) => {
-              Navigator.of(context).pushReplacementNamed(HomeScreen.routeName),
-            },
-          )
+          .then((user) {
+            Provider.of<UserProvider>(
+              context,
+              listen: false,
+            ).updateCurrentUser(user);
+            Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+          })
           .catchError((error) {
             String? errorMessage;
             if (error is FirebaseAuthException) {

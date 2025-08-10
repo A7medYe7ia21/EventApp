@@ -24,4 +24,11 @@ class EventsProvider with ChangeNotifier {
     }
     notifyListeners();
   }
+
+  void filterFavouriteEvents(List<String> favouriteIds) {
+    favouriteEvents = allEvents
+        .where((event) => favouriteEvents.contains(event.id))
+        .toList();
+    notifyListeners();
+  }
 }

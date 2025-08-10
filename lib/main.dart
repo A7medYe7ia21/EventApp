@@ -4,6 +4,7 @@ import 'package:event/auth/register_screen.dart';
 import 'package:event/create_event_screen.dart';
 import 'package:event/home_screen.dart';
 import 'package:event/providers/events_provider.dart';
+import 'package:event/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -12,8 +13,13 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => EventsProvider()..getEvents(), //كاسكيد اوبيراتور ..
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(
+          create: (_) => EventsProvider()..getEvents(), //كاسكيد اوبيراتور ..
+        ),
+      ],
       child: EventApp(),
     ),
   );

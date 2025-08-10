@@ -1,5 +1,6 @@
 import 'package:event/app_theme.dart';
 import 'package:event/providers/events_provider.dart';
+import 'package:event/providers/user_provider.dart';
 import 'package:event/tabs/home/tab_item.dart';
 import 'package:event/models/category_model.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,10 @@ class _HomeHeaderState extends State<HomeHeader> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text("Welcome Back ✨", style: textTheme.titleSmall),
-            Text("User Name", style: textTheme.headlineSmall),
+            Text(
+              Provider.of<UserProvider>(context).currrentUser!.name,
+              style: textTheme.headlineSmall,
+            ),
             SizedBox(height: 16),
             DefaultTabController(
               length: CategoryModel.category.length + 1,
