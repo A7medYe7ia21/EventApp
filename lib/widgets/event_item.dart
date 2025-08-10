@@ -1,13 +1,19 @@
 import 'package:event/app_theme.dart';
 import 'package:event/models/event_model.dart';
+import 'package:event/providers/events_provider.dart';
+import 'package:event/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EventItem extends StatelessWidget {
   EventModel event;
   EventItem(this.event);
   @override
   Widget build(BuildContext context) {
+    UserProvider userProvider = Provider.of<UserProvider>(context);
+
+    bool isFavourite = userProvider.checkIsFavEvents(event.id);
     Size screenSize = MediaQuery.sizeOf(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     return Stack(
@@ -73,10 +79,26 @@ class EventItem extends StatelessWidget {
                 ),
                 SizedBox(width: 8),
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    if (isFavourite) {
+                      userProvider.removeEventFromFav(event.id);
+                      Provider.of<EventsProvider>(
+                        //عشان لما شلها من اللف تاب نفسيها
+                        context,
+                        listen: false,
+                      ).filterFavouriteEvents(
+                        userProvider.currrentUser!.favouriteEventsIds,
+                      );
+                    } else {
+                      userProvider.addEventToFav(event.id);
+                    }
+                  },
                   child: Icon(
-                    Icons.favorite_rounded,
+                    isFavourite
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_outline,
                     size: 24,
+
                     color: AppTheme.primary,
                   ),
                 ),

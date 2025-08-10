@@ -14,6 +14,13 @@ class EventsProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void filterFavouriteEvents(List<String> favouriteIds) {
+    favouriteEvents = allEvents
+        .where((event) => favouriteIds.contains(event.id))
+        .toList();
+    notifyListeners();
+  }
+
   void filterEvents(CategoryModel? category) {
     if (category == null) {
       displayedevents = allEvents;
@@ -22,13 +29,6 @@ class EventsProvider with ChangeNotifier {
           .where((event) => event.category == category)
           .toList();
     }
-    notifyListeners();
-  }
-
-  void filterFavouriteEvents(List<String> favouriteIds) {
-    favouriteEvents = allEvents
-        .where((event) => favouriteEvents.contains(event.id))
-        .toList();
     notifyListeners();
   }
 }

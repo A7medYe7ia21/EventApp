@@ -83,7 +83,7 @@ class FirebaseService {
     });
   }
 
-  static Future<void> removeEventsToFavorites(String eventId) async {
+  static Future<void> removeEventsFromFavorites(String eventId) async {
     CollectionReference<UserModel> usersCollection = getUserscollection();
     DocumentReference<UserModel> userDoc = usersCollection.doc(
       FirebaseAuth.instance.currentUser!.uid,
