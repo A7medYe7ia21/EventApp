@@ -1,11 +1,11 @@
 import 'package:event/app_theme.dart';
+import 'package:event/providers/events_provider.dart';
 import 'package:event/tabs/home/tab_item.dart';
 import 'package:event/models/category_model.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class HomeHeader extends StatefulWidget {
-  void Function(CategoryModel?) filterEvents; //call back fn
-  HomeHeader({required this.filterEvents});
   @override
   State<HomeHeader> createState() => _HomeHeaderState();
 }
@@ -14,6 +14,7 @@ class _HomeHeaderState extends State<HomeHeader> {
   int curreentIndex = 0;
   @override
   Widget build(BuildContext context) {
+    EventsProvider eventsProvider = Provider.of<EventsProvider>(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       padding: EdgeInsets.only(left: 16, bottom: 16),
@@ -50,7 +51,7 @@ class _HomeHeaderState extends State<HomeHeader> {
                           0 ////حنه allllll
                       ? null
                       : CategoryModel.category[curreentIndex - 1];
-                  widget.filterEvents(selectedCategory);
+                  eventsProvider.filterEvents(selectedCategory);
                   setState(() {});
                 },
 
