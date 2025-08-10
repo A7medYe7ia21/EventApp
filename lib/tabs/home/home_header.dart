@@ -1,5 +1,6 @@
 import 'package:event/app_theme.dart';
 import 'package:event/providers/events_provider.dart';
+import 'package:event/providers/settings_provider.dart';
 import 'package:event/providers/user_provider.dart';
 import 'package:event/tabs/home/tab_item.dart';
 import 'package:event/models/category_model.dart';
@@ -15,12 +16,15 @@ class _HomeHeaderState extends State<HomeHeader> {
   int curreentIndex = 0;
   @override
   Widget build(BuildContext context) {
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     EventsProvider eventsProvider = Provider.of<EventsProvider>(context);
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       padding: EdgeInsets.only(left: 16, bottom: 16),
       decoration: BoxDecoration(
-        color: AppTheme.primary,
+        color: settingsProvider.isDark
+            ? AppTheme.backgroundDark
+            : AppTheme.primary,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
@@ -64,8 +68,12 @@ class _HomeHeaderState extends State<HomeHeader> {
                     icon: Icons.ac_unit,
                     isSelected: curreentIndex == 0,
                     label: "All",
-                    selectedForegroundColor: AppTheme.primary,
-                    selectedbackgroundColor: AppTheme.white,
+                    selectedForegroundColor: settingsProvider.isDark
+                        ? AppTheme.white
+                        : AppTheme.primary,
+                    selectedbackgroundColor: settingsProvider.isDark
+                        ? AppTheme.primary
+                        : AppTheme.white,
                     unselectedForegroundColor: AppTheme.white,
                   ),
                   ...CategoryModel
@@ -77,8 +85,12 @@ class _HomeHeaderState extends State<HomeHeader> {
                               curreentIndex ==
                               CategoryModel.category.indexOf(category) + 1,
                           label: category.name,
-                          selectedForegroundColor: AppTheme.primary,
-                          selectedbackgroundColor: AppTheme.white,
+                          selectedForegroundColor: settingsProvider.isDark
+                              ? AppTheme.white
+                              : AppTheme.primary,
+                          selectedbackgroundColor: settingsProvider.isDark
+                              ? AppTheme.primary
+                              : AppTheme.white,
                           unselectedForegroundColor: AppTheme.white,
                         ),
                       ),

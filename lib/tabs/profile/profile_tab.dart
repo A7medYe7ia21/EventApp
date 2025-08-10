@@ -1,6 +1,7 @@
 import 'package:event/app_theme.dart';
 import 'package:event/auth/login_screen.dart';
 import 'package:event/firebase_service.dart';
+import 'package:event/providers/settings_provider.dart';
 import 'package:event/providers/user_provider.dart';
 import 'package:event/tabs/profile/profile_header.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ class ProfileTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -29,7 +31,9 @@ class ProfileTab extends StatelessWidget {
                   "Language",
                   style: textTheme.titleLarge!.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: AppTheme.black,
+                    color: settingsProvider.isDark
+                        ? AppTheme.white
+                        : AppTheme.black,
                   ),
                 ),
                 SizedBox(height: 16),
@@ -73,12 +77,18 @@ class ProfileTab extends StatelessWidget {
                       "Dark Theme",
                       style: textTheme.titleLarge!.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: AppTheme.black,
+                        color: settingsProvider.isDark
+                            ? AppTheme.white
+                            : AppTheme.black,
                       ),
                     ),
                     Switch(
-                      value: true,
-                      onChanged: (value) {},
+                      value: settingsProvider.isDark,
+                      onChanged: (isDark) {
+                        settingsProvider.changeTheme(
+                          isDark ? ThemeMode.dark : ThemeMode.light,
+                        );
+                      },
                       activeTrackColor: AppTheme.primary,
                     ),
                   ],

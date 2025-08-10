@@ -4,6 +4,7 @@ import 'package:event/auth/register_screen.dart';
 import 'package:event/create_event_screen.dart';
 import 'package:event/home_screen.dart';
 import 'package:event/providers/events_provider.dart';
+import 'package:event/providers/settings_provider.dart';
 import 'package:event/providers/user_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -17,8 +18,9 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => UserProvider()),
         ChangeNotifierProvider(
-          create: (_) => EventsProvider()..getEvents(), //كاسكيد اوبيراتور ..
-        ),
+          create: (_) => EventsProvider()..getEvents(),
+        ), //كاسكيد اوبيراتور ..
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
       ],
       child: EventApp(),
     ),
@@ -28,6 +30,7 @@ Future<void> main() async {
 class EventApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       initialRoute: LoginScreen.routeName,
@@ -39,7 +42,7 @@ class EventApp extends StatelessWidget {
       },
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
+      themeMode: settingsProvider.themeMode,
     );
   }
 }

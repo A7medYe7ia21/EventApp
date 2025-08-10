@@ -31,6 +31,7 @@ class _DefaultTextFromFiledState extends State<DefaultTextFromFiled> {
     return TextFormField(
       controller: widget.controller,
       onChanged: widget.onChange,
+      style: Theme.of(context).textTheme.titleMedium,
       decoration: InputDecoration(
         hintText: widget.hintText,
         prefixIcon: widget.preFixIconImageName == null
