@@ -1,19 +1,11 @@
-// ignore_for_file: unnecessary_null_comparison
-
 import 'package:event/app_theme.dart';
 import 'package:event/firebase_service.dart';
-import 'package:event/home_screen.dart';
 import 'package:event/models/category_model.dart';
 import 'package:event/models/event_model.dart';
 import 'package:event/providers/events_provider.dart';
-import 'package:event/providers/settings_provider.dart';
-import 'package:event/tabs/home/tab_item.dart';
 import 'package:event/ui_utlis.dart';
-import 'package:event/widgets/default_elevated_buttom.dart';
-import 'package:event/widgets/default_text_from_filed.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -135,36 +127,29 @@ class _DetalisEventScreenState extends State<DetalisEventScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       padding: EdgeInsets.all(8),
-                      title: Row(
-                        children: [
-                          Expanded(
-                            child: Center(
-                              child: Text(
-                                "Event Details",
-                                style: TextStyle(
-                                  color: AppTheme.primary,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 20,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                icon: Icon(Icons.edit, color: AppTheme.primary, size: 24),
-                                onPressed: () {},
-                              ),
-                              SizedBox(width: 8),
-                              IconButton(
-                                icon: Icon(Icons.delete, color: AppTheme.red, size: 24),
-                                onPressed: deleteEvent,
-                              ),
-                            ],
-                          ),
-                        ],
+                      child: Icon(
+                        Icons.calendar_today,
+                        color: AppTheme.primary,
+                        size: 24,
                       ),
+                    ),
+                    SizedBox(width: 12),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          DateFormat('d MMMM yyyy').format(event.dateTime),
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: AppTheme.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          DateFormat('hh:mm a').format(event.dateTime),
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: AppTheme.primary,
+                          ),
                         ),
                       ],
                     ),
