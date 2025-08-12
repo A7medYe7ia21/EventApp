@@ -1,6 +1,3 @@
-import 'package:event/firebase_service.dart';
-import 'package:event/models/category_model.dart';
-import 'package:event/models/event_model.dart';
 import 'package:event/providers/events_provider.dart';
 import 'package:event/tabs/home/home_header.dart';
 import 'package:event/widgets/event_item.dart';

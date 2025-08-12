@@ -30,7 +30,7 @@ class _LoveTabState extends State<LoveTab> {
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
             DefaultTextFromFiled(

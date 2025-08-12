@@ -23,44 +23,36 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: tabs[currentIndex],
-      bottomNavigationBar: BottomAppBar(
-        padding: EdgeInsets.zero,
-        color: AppTheme.primary,
-
-        shape: CircularNotchedRectangle(),
-        notchMargin: 5,
-        clipBehavior: Clip.antiAlias,
-        child: BottomNavigationBar(
-          elevation: 0,
-          currentIndex: currentIndex,
-          onTap: (index) {
-            if (currentIndex == index) return;
-            currentIndex = index;
-            setState(() {});
-          },
-          items: [
-            BottomNavigationBarItem(
-              icon: NavBarIcon(imageName: "home"),
-              label: "Home",
-              activeIcon: NavBarIcon(imageName: "home_active"),
-            ),
-            BottomNavigationBarItem(
-              icon: NavBarIcon(imageName: "map"),
-              label: "Map",
-              activeIcon: NavBarIcon(imageName: "map_active"),
-            ),
-            BottomNavigationBarItem(
-              icon: NavBarIcon(imageName: "love"),
-              label: "Love",
-              activeIcon: NavBarIcon(imageName: "love_active"),
-            ),
-            BottomNavigationBarItem(
-              icon: NavBarIcon(imageName: "profile"),
-              label: "Profile",
-              activeIcon: NavBarIcon(imageName: "profile_active"),
-            ),
-          ],
-        ),
+      bottomNavigationBar: BottomNavigationBar(
+        elevation: 0,
+        currentIndex: currentIndex,
+        onTap: (index) {
+          if (currentIndex == index) return;
+          currentIndex = index;
+          setState(() {});
+        },
+        items: [
+          BottomNavigationBarItem(
+            icon: NavBarIcon(imageName: "home"),
+            label: "Home",
+            activeIcon: NavBarIcon(imageName: "home_active"),
+          ),
+          BottomNavigationBarItem(
+            icon: NavBarIcon(imageName: "map"),
+            label: "Map",
+            activeIcon: NavBarIcon(imageName: "map_active"),
+          ),
+          BottomNavigationBarItem(
+            icon: NavBarIcon(imageName: "love"),
+            label: "Love",
+            activeIcon: NavBarIcon(imageName: "love_active"),
+          ),
+          BottomNavigationBarItem(
+            icon: NavBarIcon(imageName: "profile"),
+            label: "Profile",
+            activeIcon: NavBarIcon(imageName: "profile_active"),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () =>

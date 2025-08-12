@@ -2,6 +2,8 @@ import 'package:event/app_theme.dart';
 import 'package:event/auth/login_screen.dart';
 import 'package:event/auth/register_screen.dart';
 import 'package:event/create_event_screen.dart';
+import 'package:event/detalis_event_screen.dart';
+
 import 'package:event/home_screen.dart';
 import 'package:event/providers/events_provider.dart';
 import 'package:event/providers/settings_provider.dart';
@@ -40,6 +42,7 @@ class EventApp extends StatelessWidget {
         LoginScreen.routeName: (_) => LoginScreen(),
         RegisterScreen.routeName: (_) => RegisterScreen(),
         CreateEventScreen.routeName: (_) => CreateEventScreen(),
+        DetalisEventScreen.routeName: (_) => DetalisEventScreen(),
       },
       initialRoute: LoginScreen.routeName,
       theme: AppTheme.lightTheme,
