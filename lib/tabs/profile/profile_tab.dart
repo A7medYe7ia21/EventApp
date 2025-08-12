@@ -1,6 +1,7 @@
 import 'package:event/app_theme.dart';
 import 'package:event/auth/login_screen.dart';
 import 'package:event/firebase_service.dart';
+import 'package:event/l10n/app_localizations.dart';
 import 'package:event/providers/settings_provider.dart';
 import 'package:event/providers/user_provider.dart';
 import 'package:event/tabs/profile/profile_header.dart';
@@ -45,7 +46,7 @@ class ProfileTab extends StatelessWidget {
                     border: Border.all(color: AppTheme.primary),
                   ),
                   child: DropdownButton(
-                    value: 'en',
+                    value: settingsProvider.languageCode,
                     items: languages
                         .map(
                           (language) => DropdownMenuItem(
@@ -60,7 +61,10 @@ class ProfileTab extends StatelessWidget {
                           ),
                         )
                         .toList(),
-                    onChanged: (value) {},
+                    onChanged: (languageCode) {
+                      if (languageCode == null) return;
+                      settingsProvider.changeLanguage(languageCode);
+                    },
                     underline: SizedBox(), //الخط اللي ظاهر
                     borderRadius: BorderRadius.circular(
                       16,
@@ -118,7 +122,10 @@ class ProfileTab extends StatelessWidget {
                       children: [
                         Icon(Icons.logout, size: 24, color: AppTheme.white),
                         SizedBox(width: 8),
-                        Text("Logout", style: textTheme.titleLarge),
+                        Text(
+                          AppLocalizations.of(context)!.logout,
+                          style: textTheme.titleLarge,
+                        ),
                       ],
                     ),
                   ),

@@ -1,6 +1,7 @@
 import 'package:event/auth/register_screen.dart';
 import 'package:event/firebase_service.dart';
 import 'package:event/home_screen.dart';
+import 'package:event/l10n/app_localizations.dart';
 import 'package:event/providers/user_provider.dart';
 import 'package:event/ui_utlis.dart';
 import 'package:event/widgets/default_elevated_buttom.dart';
@@ -64,7 +65,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 isPassword: true,
               ),
               SizedBox(height: 24),
-              DefaultElevatedButtom(label: "Login", onPressed: login),
+              DefaultElevatedButtom(
+                label: AppLocalizations.of(context)!.login,
+                onPressed: login,
+              ),
               SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -77,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: () => Navigator.of(
                       context,
                     ).pushReplacementNamed(RegisterScreen.routeName),
-                    child: Text("Create Account"),
+                    child: Text(AppLocalizations.of(context)!.createAccount),
                   ),
                 ],
               ),
